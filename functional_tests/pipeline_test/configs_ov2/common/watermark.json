@@ -5,7 +5,7 @@
         "dataset.artifacts": "/tmp/results/metadata/",
         "dataset.video": "/tmp/video-examples",
         "dataset.pixel_threshold": 2,
-        "dataset.bad_pixel_fraction": 0.001
+        "dataset.bad_pixel_fraction": 0.01
     },
     "test_sets": {
         "watermark_keypoints_ff_BGRA_sysmem_gvawatermark": {

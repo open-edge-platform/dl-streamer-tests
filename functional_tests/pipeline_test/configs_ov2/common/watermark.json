@@ -265,6 +265,7 @@
             "name": "watermark_full_frame_NV12_vamem_gvawatermark_gpu",
             "issue_key": "NEX-T20003",
             "pipeline.scenario_name": "full_frame",
+            "dataset.bad_pixel_fraction": 0.025,
             "tags": [
                 "gt"
             ],

@@ -2,8 +2,17 @@
     "ARL": {
         "test_config": "common/watermark.json",
         "test_set_properties_additions": {
-            "host.dataset.groundtruth.base": "groundtruth_ov2/watermark_ARL",
-            "docker.dataset.groundtruth.base": "groundtruth_ov2/watermark_ARL"
+            "host.dataset.groundtruth.base": "groundtruth_ov2/watermark",
+            "docker.dataset.groundtruth.base": "groundtruth_ov2/watermark"
+        },
+        "test_set_properties_removals": {},
+        "excluded_tests": []
+    },
+    "PTL": {
+        "test_config": "common/watermark.json",
+        "test_set_properties_additions": {
+            "host.dataset.groundtruth.base": "groundtruth_ov2/watermark",
+            "docker.dataset.groundtruth.base": "groundtruth_ov2/watermark"
         },
         "test_set_properties_removals": {},
         "excluded_tests": []

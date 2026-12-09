@@ -1,0 +1,34 @@
+{
+    "test_set_properties": {
+        "dataset.comparator_type": "watermark",
+        "dataset.attachroi_json.dir": "attachroi_json",
+        "dataset.artifacts": "/tmp/results/metadata/",
+        "dataset.video": "/tmp/video-examples",
+        "dataset.pixel_threshold": 2,
+        "dataset.bad_pixel_fraction": 0.01
+    },
+    "test_sets": {
+        "watermark_keypoints_ff_BGRA_sysmem_gvawatermark": {
+            "name": "watermark_keypoints_ff_BGRA_sysmem_gvawatermark",
+            "issue_key": "NEX-T14591",
+            "pipeline.scenario_name": "keypoints_ff",
+            "tags": [
+                "gt"
+            ],
+            "pipeline.template": "videotestsrc num-buffers=15 pattern=white ! video/x-raw,format=BGRA ! gvaattachroi mode=1 file-path={dataset.attachroi_json.dir}/{pipeline.scenario_name}.json ! gvawatermark device=CPU ! videoconvert ! video/x-raw,format=RGB ! pngenc ! multifilesink location=/tmp/results/metadata/watermark_keypoints_ff_BGRA_sysmem_gvawatermark/frame_%05d.png",
+            "dataset.groundtruth": "watermark_keypoints_ff_BGRA_sysmem_gvawatermark",
+            "pipeline.out_frames_dir": "watermark_keypoints_ff_BGRA_sysmem_gvawatermark"
+        },
+        "watermark_full_frame_NV12_sysmem_gvawatermark": {
+            "name": "watermark_full_frame_NV12_sysmem_gvawatermark",
+            "issue_key": "NEX-T14604",
+            "pipeline.scenario_name": "full_frame",
+            "tags": [
+                "gt"
+            ],
+            "pipeline.template": "videotestsrc num-buffers=15 pattern=white ! video/x-raw,format=NV12 ! gvaattachroi mode=1 file-path={dataset.attachroi_json.dir}/{pipeline.scenario_name}.json ! gvawatermark device=CPU ! videoconvert ! video/x-raw,format=RGB ! pngenc ! multifilesink location=/tmp/results/metadata/watermark_full_frame_NV12_sysmem_gvawatermark/frame_%05d.png",
+            "dataset.groundtruth": "watermark_full_frame_NV12_sysmem_gvawatermark",
+            "pipeline.out_frames_dir": "watermark_full_frame_NV12_sysmem_gvawatermark"
+        }
+    }
+}

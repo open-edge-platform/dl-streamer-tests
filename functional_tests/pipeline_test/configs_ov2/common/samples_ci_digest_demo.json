@@ -1,0 +1,49 @@
+{
+    "test_set_properties": {
+        "test.type": "sample",
+        "docker.sample.dir": "/home/dlstreamer/dlstreamer/samples/gstreamer",
+        "host.sample.dir": "/home/runner/dlstreamer/samples/gstreamer",
+        "docker.cpp_samples_output.dir": "/opt/intel/dlstreamer",
+        "host.cpp_samples_output.dir": "/home/runner/dlstreamer/tests",
+        "dataset.video": "/tmp/video-examples",
+        "dataset.artifacts": "/tmp/results",
+        "benchmark_one_model_args_gap": ",,,,gvadetect,",
+        "benchmark_two_model_args_gap": ",,,,,,",
+        "benchmark_sink": "gvametaconvert add-tensor-data=true ! gvametapublish file-path=output.json file-format=json-lines ! fakesink",
+        "identity_3000": " ! identity eos-after=3000 ",
+        "identity_1000": " ! identity eos-after=1000 ",
+        "identity_800": " ! identity eos-after=800 ",
+        "identity_600": " ! identity eos-after=600 ",
+        "identity_500": " ! identity eos-after=500 ",
+        "identity_400": " ! identity eos-after=400 ",
+        "identity_100": " ! identity eos-after=100 ",
+        "identity_5": "identity eos-after=5 !"
+    },
+    "test_sets": {
+        "yolo11s_CPU": {
+            "name": "yolo11s_CPU",
+            "dataset.groundtruth": "yolo11s_CPU_identity_1000.json",
+            "sample.command": "{sample.dir}/gst_launch/detection_with_yolo/yolo_detect.sh,yolo11s,CPU,{dataset.video}/Pexels_Videos_1192116-sd_640_360_30fps.mp4 {identity_1000},json,,FP32"
+        },
+        "yolov8s_CPU": {
+            "name": "yolov8s_CPU",
+            "dataset.groundtruth": "detection_yolo_base_yolo-v8s_cpu.json",
+            "sample.command": "{sample.dir}/gst_launch/detection_with_yolo/yolo_detect.sh,yolov8s,CPU,{dataset.video}/Pexels_Videos_4786.mp4,json,,FP32"
+        },
+        "yolov5nu_CPU": {
+            "name": "yolov5nu_CPU",
+            "dataset.groundtruth": "yolov5nu_pexels_video_4786_CPU.json",
+            "sample.command": "{sample.dir}/gst_launch/detection_with_yolo/yolo_detect.sh,yolov5nu,CPU,{dataset.video}/Pexels_Videos_4786.mp4,json,,FP32"
+        },
+        "yolov10s_CPU": {
+            "name": "yolov10s_CPU",
+            "dataset.groundtruth": "detection_yolov10s_CPU.json",
+            "sample.command": "{sample.dir}/gst_launch/detection_with_yolo/yolo_detect.sh,yolov10s,CPU,{dataset.video}/Pexels_Videos_4786_missing.mp4,json,,FP32"
+        },
+        "metapublish": {
+            "name": "metapublish",
+            "dataset.groundtruth": "metapublish.json",
+            "sample.command": "{sample.dir}/gst_launch/metapublish/metapublish.sh,{dataset.video}/Fun_at_a_Fair.mp4,file,output.json,json-lines"
+        }
+    }
+}
